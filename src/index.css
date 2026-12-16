@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+/* Le mode sombre s'active quand la balise <html> a la classe "dark" */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Couleurs du MODE CLAIR (par défaut) */
+:root {
+  --fond: #f8fafc;
+  --carte: #ffffff;
+  --bordure: #cbd5e1; /* bordures plus visibles sur fond clair */
+  --texte: #0f172a;
+  --texte-doux: #475569;
+  --accent: #15803d; /* vert plus foncé : texte vert et boutons lisibles sur fond clair */
+  color-scheme: light;
+}
+
+/* Couleurs du MODE SOMBRE */
+.dark {
+  --fond: #0a0e14;
+  --carte: #111823;
+  --bordure: #1e293b;
+  --texte: #f1f5f9;
+  --texte-doux: #94a3b8;
+  --accent: #4ade80;
+  color-scheme: dark;
+}
+
+/* Les noms Tailwind (bg-fond, text-accent...) pointent vers les variables ci-dessus.
+   Changer une couleur ci-dessus la change donc partout. */
+@theme inline {
+  --color-fond: var(--fond);
+  --color-carte: var(--carte);
+  --color-bordure: var(--bordure);
+  --color-texte: var(--texte);
+  --color-texte-doux: var(--texte-doux);
+  --color-accent: var(--accent);
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Animations utilisables avec animate-flotter, animate-pop, etc. */
+  --animate-flotter: flotter 4s ease-in-out infinite;
+  --animate-pop: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-fondu: fondu 0.25s ease-out both;
+  --animate-orbe: orbe 10s ease-in-out infinite;
+  --animate-tourner: tourner 6s linear infinite;
+  --animate-respirer: respirer 20s ease-in-out infinite alternate;
+
+  @keyframes flotter {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes fondu {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes orbe {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(14px, 10px) scale(1.2); }
+  }
+  @keyframes tourner {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes respirer {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+  }
+}
+
+/* Aucun défilement horizontal : si un élément dépasse, il est simplement coupé.
+   "clip" (et non "hidden") ne casse ni le menu fixe ni le défilement fluide. */
+body {
+  overflow-x: clip;
+}
+
+/* Défilement fluide quand on clique sur un lien du menu */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fond la photo dans la page : léger à gauche, large vers la droite (côté texte) et vers le bas.
+   Les deux dégradés sont combinés avec "intersect". */
+.photo-fondue {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 76%, transparent),
+    linear-gradient(to bottom, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 76%, transparent),
+    linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* ---------- AJUSTEMENTS DU MODE CLAIR ---------- */
+
+/* Photo d'accueil : en mode clair, le fondu commence plus tôt côté texte,
+   pour que le texte sombre ne passe pas sur l'oreille et les cheveux. */
+@media (min-width: 1024px) {
+  :root:not(.dark) .photo-fondue {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 60%, transparent 86%),
+      linear-gradient(to bottom, #000 82%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 60%, transparent 86%),
+      linear-gradient(to bottom, #000 82%, transparent 100%);
+  }
+}
+
+/* Mobile et tablette : le mur du haut est effacé (le texte reste lisible), le visage apparaît en bas. */
+@media (max-width: 1023px) {
+  .photo-fondue {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(to bottom, transparent 30%, #000 52%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+      linear-gradient(to bottom, transparent 30%, #000 52%, #000 92%, transparent 100%);
+  }
+}
+
+/* Cartes : une légère ombre en mode clair, car blanc sur fond presque blanc se distingue mal.
+   Placé dans "components" pour que les ombres au survol (hover:shadow-...) restent prioritaires. */
+@layer components {
+  :root:not(.dark) .bg-carte {
+    box-shadow:
+      0 1px 2px rgb(15 23 42 / 0.05),
+      0 6px 16px -8px rgb(15 23 42 / 0.12);
+  }
+}

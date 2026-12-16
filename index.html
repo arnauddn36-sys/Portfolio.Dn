@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Arnaud, développeur web full stack : Node.js, React et bases de données. Découvre mes projets et contacte-moi." />
+    <!-- Aperçu quand on partage le lien sur WhatsApp, LinkedIn, Facebook...
+         IMPORTANT : après la mise en ligne, remplace VOTRE-DOMAINE par l'adresse réelle de ton site. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content="Arnaud | Développeur web full stack" />
+    <meta property="og:description" content="Node.js, React et bases de données. Découvre mes projets et contacte-moi." />
+    <meta property="og:image" content="https://VOTRE-DOMAINE/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0a0e14" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Polices : Inter (texte) et JetBrains Mono (style "code") -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+    <!-- Applique le thème enregistré avant l'affichage de la page (sombre par défaut) -->
+    <script>
+      try {
+        if (localStorage.getItem('theme') !== 'light') document.documentElement.classList.add('dark')
+      } catch (e) {
+        document.documentElement.classList.add('dark')
+      }
+    </script>
+    <title>Arnaud | Développeur web full stack</title>
+  </head>
+  <!-- Les classes du body définissent le fond et le texte de tout le site -->
+  <body class="bg-fond font-sans text-texte antialiased transition-colors duration-300">
+    <!-- React affiche tout le site dans cette div -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# Dossier des modules installés (très lourd, ne se partage pas)
+node_modules
+# Dossier généré par "npm run build"
+dist
+.LISEZ-MOI.md
