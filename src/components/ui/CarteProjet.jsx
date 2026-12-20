@@ -1,125 +1,103 @@
-import { FiExternalLink, FiGithub } from 'react-icons/fi'
-import Badge from './Badge.jsx'
-import LogoTech from './LogoTech.jsx'
+// Icône « lien externe » (petite flèche) utilisée sur le lien « Voir le projet »
+import { FiArrowUpRight } from 'react-icons/fi'
 
-// Carte d'un projet : image ou bannière animée, étude de cas (problème / solution),
-// halo qui suit la souris et effet de survol. "index" sert au numéro 01, 02...
+// Mets true si tu veux réafficher les textes « Le problème » et « Ma solution » dans les cartes
+// (ils sont écrits dans src/data/projets.js). Avec false, la carte reste très sobre.
+const AFFICHER_ETUDE_DE_CAS = false
+
+// STYLE 1 – MINIMAL : une carte plate, avec une fine bordure.
+// On y voit le numéro, le titre, une phrase de description, les technologies en texte
+// et, si tu les as renseignés dans projets.js, les liens vers la démo et le code.
+// "projet" = les informations d'un projet ; "index" = sa position (0, 1, 2...) pour le numéro 01, 02...
 function CarteProjet({ projet, index }) {
-  // Enregistre la position de la souris dans la carte pour placer le halo
-  const suivreSouris = (evenement) => {
-    const zone = evenement.currentTarget.getBoundingClientRect()
-    evenement.currentTarget.style.setProperty('--x', `${evenement.clientX - zone.left}px`)
-    evenement.currentTarget.style.setProperty('--y', `${evenement.clientY - zone.top}px`)
-  }
-
-  // Sans capture d'écran, on montre les logos des 3 premières technologies dans la bannière
-  const logosBanniere = projet.technologies.slice(0, 3)
+  // Numéro sur 2 chiffres : 0 devient « 01 », 1 devient « 02 », etc.
+  const numero = String(index + 1).padStart(2, '0')
 
   return (
-    <article
-      onMouseMove={suivreSouris}
-      className="group relative h-full overflow-hidden rounded-2xl border border-bordure bg-carte transition duration-300 hover:-translate-y-2 hover:border-accent/60 hover:shadow-xl hover:shadow-accent/10"
-    >
-      {/* Halo lumineux qui suit la souris (visible au survol) */}
-      <div
-        className="pointer-events-none absolute inset-0 z-10 opacity-0 transition duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            'radial-gradient(280px circle at var(--x, 50%) var(--y, 50%), color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%)',
-        }}
-      />
-
-      {projet.image ? (
-        // Vraie capture d'écran (chargée seulement quand elle approche de l'écran)
+    // La carte : bordure fine (border-bordure), coins arrondis (rounded-xl), fond de carte (bg-carte).
+    // flex flex-col h-full : le contenu s'empile et toutes les cartes d'une ligne ont la même hauteur.
+    // Au survol, la bordure devient verte (hover:border-accent/60) : effet discret, sans mouvement.
+    <article className="flex h-full flex-col rounded-xl border border-bordure bg-carte p-6 transition-colors duration-300 hover:border-accent/60">
+      {/* Si tu as mis une vraie capture d'écran (champ "image" dans projets.js), on l'affiche en haut */}
+      {projet.image && (
         <img
+          // Adresse de l'image : dossier de base du site + chemin donné dans projets.js
           src={`${import.meta.env.BASE_URL}${projet.image}`}
+          // Texte alternatif pour les lecteurs d'écran
           alt={`Capture d'écran du projet ${projet.titre}`}
+          // Chargement différé : l'image se charge seulement quand elle approche de l'écran
           loading="lazy"
-          className="h-40 w-full object-cover transition duration-500 group-hover:scale-105"
+          // Hauteur fixe (h-36), image recadrée proprement (object-cover), coins arrondis, marge sous l'image
+          className="mb-6 h-36 w-full rounded-lg object-cover"
         />
-      ) : (
-        // Bannière : dégradé + bulles animées + logos qui flottent
-        <div
-          className={`relative flex h-40 items-center justify-center gap-4 overflow-hidden bg-gradient-to-br ${projet.degrade}`}
-        >
-          <div className="absolute -left-6 -top-6 h-28 w-28 animate-orbe rounded-full bg-white/25 blur-2xl motion-reduce:animate-none" />
-          <div className="absolute -bottom-8 -right-6 h-32 w-32 animate-orbe rounded-full bg-accent/30 blur-2xl [animation-delay:-5s] motion-reduce:animate-none" />
-
-          <span className="absolute left-4 top-3 font-mono text-xs text-texte/60">
-            {String(index + 1).padStart(2, '0')}
-          </span>
-
-          {logosBanniere.map((nom, i) => (
-            <div
-              key={nom}
-              style={{ animationDelay: `${-i * 0.9}s` }}
-              className="relative animate-flotter rounded-xl border border-white/20 bg-fond/60 p-3 shadow-lg backdrop-blur transition duration-300 group-hover:scale-110 motion-reduce:animate-none"
-            >
-              <LogoTech nom={nom} taille={30} />
-            </div>
-          ))}
-        </div>
       )}
 
-      <div className="relative p-5">
-        <span className="rounded-full bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
-          {projet.categorie}
-        </span>
-        <h3 className="mt-3 text-lg font-semibold text-texte">{projet.titre}</h3>
-        <p className="mt-1 text-sm text-texte-doux">{projet.description}</p>
+      {/* Numéro du projet, en vert et en police « code » */}
+      <span className="font-mono text-sm text-accent">{numero}</span>
 
-        {/* Étude de cas : affichée seulement si les textes sont renseignés */}
-        {(projet.probleme || projet.solution) && (
-          <dl className="mt-4 space-y-3 text-sm">
-            {projet.probleme && (
-              <div>
-                <dt className="font-mono text-xs text-accent">Le problème</dt>
-                <dd className="text-texte-doux">{projet.probleme}</dd>
-              </div>
-            )}
-            {projet.solution && (
-              <div>
-                <dt className="font-mono text-xs text-accent">Ma solution</dt>
-                <dd className="text-texte-doux">{projet.solution}</dd>
-              </div>
-            )}
-          </dl>
-        )}
+      {/* Titre du projet */}
+      <h3 className="mt-7 text-xl font-semibold text-texte">{projet.titre}</h3>
 
-        <div className="mt-4 flex flex-wrap gap-2">
-          {projet.technologies.map((tech) => (
-            <Badge key={tech}>{tech}</Badge>
-          ))}
+      {/* Courte description */}
+      <p className="mt-2 text-sm leading-relaxed text-texte-doux">{projet.description}</p>
+
+      {/* Étude de cas : affichée seulement si AFFICHER_ETUDE_DE_CAS vaut true ET si les textes existent */}
+      {AFFICHER_ETUDE_DE_CAS && (projet.probleme || projet.solution) && (
+        <dl className="mt-4 space-y-3 text-sm">
+          {projet.probleme && (
+            <div>
+              {/* dt = le petit titre, dd = le texte qui va avec */}
+              <dt className="font-mono text-xs text-accent">Le problème</dt>
+              <dd className="text-texte-doux">{projet.probleme}</dd>
+            </div>
+          )}
+          {projet.solution && (
+            <div>
+              <dt className="font-mono text-xs text-accent">Ma solution</dt>
+              <dd className="text-texte-doux">{projet.solution}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+
+      {/* Technologies en texte, séparées par « · ».
+          mt-auto : ce bloc est poussé tout en bas de la carte, pour aligner les cartes entre elles. */}
+      <p className="mt-auto pt-6 font-mono text-xs text-texte-doux">
+        {projet.technologies.join(' · ')}
+      </p>
+
+      {/* Liens : affichés seulement si lienDemo ou lienCode est renseigné dans projets.js */}
+      {(projet.lienDemo || projet.lienCode) && (
+        // Ligne de séparation au-dessus (border-t) puis les liens côte à côte
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-bordure pt-4 text-sm font-semibold">
+          {/* Lien vers la démo en ligne */}
+          {projet.lienDemo && (
+            <a
+              href={projet.lienDemo}
+              // Ouvre dans un nouvel onglet ; noreferrer protège la page d'origine
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-accent hover:underline"
+            >
+              Voir le projet <FiArrowUpRight />
+            </a>
+          )}
+          {/* Lien vers le code sur GitHub */}
+          {projet.lienCode && (
+            <a
+              href={projet.lienCode}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-texte-doux hover:text-accent hover:underline"
+            >
+              Code source <FiArrowUpRight />
+            </a>
+          )}
         </div>
-
-        {/* Les boutons ne s'affichent que si les liens sont renseignés */}
-        {(projet.lienDemo || projet.lienCode) && (
-          <div className="mt-5 flex items-center gap-3 text-sm">
-            {projet.lienDemo && (
-              <a
-                href={projet.lienDemo}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 font-semibold text-fond transition hover:brightness-110"
-              >
-                Démo <FiExternalLink />
-              </a>
-            )}
-            {projet.lienCode && (
-              <a
-                href={projet.lienCode}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-bordure px-4 py-2 text-texte-doux transition hover:border-accent hover:text-accent"
-              >
-                <FiGithub /> Code
-              </a>
-            )}
-          </div>
-        )}
-      </div>
+      )}
     </article>
   )
 }
 
+// On exporte le composant pour l'utiliser dans Projets.jsx
 export default CarteProjet

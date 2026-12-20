@@ -10,7 +10,7 @@ export const projets = [
     image: '',
     degrade: 'from-emerald-500/30 to-cyan-500/10',
     lienDemo: '',
-    lienCode: '',
+    lienCode: 'https://github.com/arnauddn36-sys/SCHOOL-MANAGEMENT-2026.git',
   },
   {
     titre: 'Vérifier Terrain',
@@ -22,7 +22,7 @@ export const projets = [
     image: '',
     degrade: 'from-sky-500/30 to-indigo-500/10',
     lienDemo: '',
-    lienCode: '',
+    lienCode: 'https://github.com/arnauddn36-sys/Projet-du-Moi-de-Mai-site-immobilier-.git',
   },
   
   {
@@ -35,19 +35,8 @@ export const projets = [
     image: '',
     degrade: 'from-amber-500/30 to-rose-500/10',
     lienDemo: '',
-    lienCode: '',
+    lienCode: 'https://github.com/arnauddn36-sys/StoryTime.git',
   },
-  {
-    titre: 'Registre de colis',
-    categorie: 'Outil',
-    description: 'Suivi des colis à livrer.',
-    probleme: 'Noter les colis à livrer sur papier entraîne des oublis.',
-    solution: 'Un formulaire statique HTML, CSS et JavaScript, sans serveur ni base de données.',
-    technologies: ['HTML', 'CSS', 'JavaScript'],
-    image: '',
-    degrade: 'from-lime-500/30 to-emerald-500/10',
-    lienDemo: '',
-    lienCode: '',
-  },
+  
   
 ]
